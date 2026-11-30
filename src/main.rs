@@ -1,10 +1,7 @@
-use macroquad::prelude::*;
-
-#[macroquad::main("irond")]
+#[macroquad::main("irond simulation")]
 async fn main() {
-    loop {
-        clear_background(BLACK);
-        draw_text("Hello world!", 20.0, 30.0, 24.0, WHITE);
-        next_frame().await;
+    let mut ctx = irond::Context::new();
+    while ctx.running() {
+        // code here
     }
 }
