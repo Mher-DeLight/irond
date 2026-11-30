@@ -1,3 +1,4 @@
+mod math;
 use macroquad::window::{clear_background, next_frame};
 
 pub struct Context {
