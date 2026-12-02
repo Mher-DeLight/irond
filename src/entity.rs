@@ -1,9 +1,35 @@
+use crate::comps::Component;
+
 pub struct Entity {
     pub id: u64,
+    pub comps: Vec<Box<dyn Component>>,
 }
 impl Entity {
     pub fn new(id: u64) -> Self {
-        Self { id: id }
+        Self {
+            id: id,
+            comps: Vec::new(),
+        }
+    }
+
+    pub fn has_comp<T: Component>(&self) -> bool {
+        let type_id = std::any::TypeId::of::<T>();
+
+        self.comps
+            .iter()
+            .any(|comp| comp.as_ref().type_id() == type_id)
+    }
+
+    pub fn get_comp<T: Component>(&self) -> Option<&Box<dyn Component>> {
+        let type_id = std::any::TypeId::of::<T>();
+
+        self.comps
+            .iter()
+            .find(|comp| comp.as_ref().type_id() == type_id)
+    }
+
+    pub fn attach_comp<T: Component>(&mut self, comp: T) {
+        self.comps.push(Box::new(comp));
     }
 }
 

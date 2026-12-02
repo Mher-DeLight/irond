@@ -2,7 +2,7 @@ use crate::entity::Entity;
 use crate::math::Float;
 use crate::math::Vec2;
 
-pub trait Component {
+pub trait Component: std::any::Any + 'static {
     fn on_update(&self, owner: &mut Entity, dt: Float);
     /*
      * it's okay for it to mutably borrow its own owner
