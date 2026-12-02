@@ -66,5 +66,6 @@ pub use entity::Entity;
 pub use entity::EntityRef;
 pub use entity::Scene;
 pub use entity::SceneRef;
+pub use macroquad::main;
 pub use math::Float;
 pub use math::Vec2;

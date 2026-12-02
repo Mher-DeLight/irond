@@ -2,7 +2,7 @@ use irond::Vec2;
 use irond::comps;
 use macroquad::color::RED;
 
-#[macroquad::main("irond simulation")]
+#[irond::main("irond simulation")]
 async fn main() {
     let mut ctx = irond::Context::new();
     let scn = ctx.new_scene();
