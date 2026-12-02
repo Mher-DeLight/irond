@@ -29,6 +29,15 @@ impl Entity {
             .and_then(|comp| (comp.as_ref() as &dyn std::any::Any).downcast_ref::<T>())
     }
 
+    pub fn get_comp_mut<T: Component>(&mut self) -> Option<&mut T> {
+        let type_id = std::any::TypeId::of::<T>();
+
+        self.comps
+            .iter_mut()
+            .find(|comp| comp.as_ref().type_id() == type_id)
+            .and_then(|comp| (comp.as_mut() as &mut dyn std::any::Any).downcast_mut::<T>())
+    }
+
     pub fn attach_comp<T: Component>(&mut self, comp: T) {
         self.comps.push(Box::new(comp));
     }

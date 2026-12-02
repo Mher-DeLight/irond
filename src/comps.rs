@@ -27,7 +27,7 @@ pub struct RigidBody {
 }
 impl Component for RigidBody {
     fn on_update(&self, owner: &mut Entity, _dt: Float) {
-        let trfm = owner.get_comp::<Transform>();
+        let trfm = owner.get_comp_mut::<Transform>();
         if trfm.is_none() {
             return;
         }
