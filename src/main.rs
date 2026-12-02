@@ -2,10 +2,6 @@ use irond::Vec2;
 use irond::comps;
 use macroquad::color::RED;
 
-// todo: actually implement scene and context updates
-// making them call the update of every object and their
-// components
-
 #[macroquad::main("irond simulation")]
 async fn main() {
     let mut ctx = irond::Context::new();
