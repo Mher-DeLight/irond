@@ -39,8 +39,9 @@ impl Entity {
             .and_then(|comp| (comp.as_mut() as &mut dyn std::any::Any).downcast_mut::<T>())
     }
 
-    pub fn attach_comp<T: Component>(&mut self, comp: T) {
+    pub fn attach_comp<T: Component>(&mut self, comp: T) -> &mut Self {
         self.comps.push(Box::new(comp));
+        self // return self for chained attachments
     }
 
     fn tick(&mut self, dt: Float) {

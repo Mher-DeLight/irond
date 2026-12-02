@@ -1,4 +1,5 @@
 use irond::Vec2;
+use irond::comps;
 use macroquad::color::RED;
 
 // todo: actually implement scene and context updates
@@ -11,13 +12,11 @@ async fn main() {
     let scn = ctx.new_scene();
     let obj = scn.borrow_mut().spawn_entity();
     obj.borrow_mut()
-        .attach_comp(irond::comps::Transform::default());
+        .attach_comp(comps::Transform::default())
+        .attach_comp(comps::RigidBody::default())
+        .attach_comp(comps::RectRenderer::new(10.0, 10.0, RED));
     obj.borrow_mut()
-        .attach_comp(irond::comps::RigidBody::default());
-    obj.borrow_mut()
-        .attach_comp(irond::comps::RectRenderer::new(10.0, 10.0, RED));
-    obj.borrow_mut()
-        .get_comp_mut::<irond::comps::RigidBody>()
+        .get_comp_mut::<comps::RigidBody>()
         .unwrap()
         .acceleration = Vec2 { x: 0.0, y: 9.81 };
 
