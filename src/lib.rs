@@ -1,4 +1,4 @@
-mod comps;
+pub mod comps;
 mod entity;
 mod math;
 

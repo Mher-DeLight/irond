@@ -3,8 +3,8 @@ use std::ops::{Add, AddAssign, Div, DivAssign, Mul, MulAssign, Sub, SubAssign};
 pub type Float = f64;
 #[derive(Debug, Copy, Clone, PartialEq, Default)]
 pub struct Vec2 {
-    x: Float,
-    y: Float,
+    pub x: Float,
+    pub y: Float,
 }
 
 macro_rules! impl_vec2_ops {

@@ -13,6 +13,7 @@ pub trait Component: std::any::Any + 'static {
 }
 
 // built-in components
+#[derive(Debug, Clone, PartialEq, Default)]
 pub struct Transform {
     pub position: Vec2,
     pub scale: Vec2,
@@ -22,6 +23,7 @@ impl Component for Transform {
     fn on_update(&self, owner: &mut Entity, dt: Float) {}
 }
 
+#[derive(Debug, Clone, PartialEq, Default)]
 pub struct RigidBody {
     pub velocity: Vec2,
 }
