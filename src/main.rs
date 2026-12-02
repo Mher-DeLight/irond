@@ -1,6 +1,5 @@
 use irond::Vec2;
 use irond::comps;
-use macroquad::color::RED;
 
 #[irond::main("irond simulation")]
 async fn main() {
@@ -10,7 +9,7 @@ async fn main() {
     obj.borrow_mut()
         .attach_comp(comps::Transform::default())
         .attach_comp(comps::RigidBody::default())
-        .attach_comp(comps::RectRenderer::new(10.0, 10.0, RED));
+        .attach_comp(comps::RectRenderer::new(10.0, 10.0, irond::color::RED));
     obj.borrow_mut()
         .get_comp_mut::<comps::RigidBody>()
         .unwrap()
