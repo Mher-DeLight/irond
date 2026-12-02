@@ -43,10 +43,10 @@ impl Context {
         self.next_scene_id += 1;
         child
     }
-    pub async fn update<F: Fn(f64) -> bool>(&mut self, f: F) {
+    pub async fn update<F: Fn(math::Float) -> bool>(&mut self, f: F) {
         while self.running() {
             let dt = macroquad::time::get_frame_time();
-            let keep = f(dt as f64);
+            let keep = f(dt as math::Float);
             self.tick().await;
             if !keep {
                 self.stop();
@@ -54,3 +54,11 @@ impl Context {
         }
     }
 }
+
+// public api
+pub use entity::Entity;
+pub use entity::EntityRef;
+pub use entity::Scene;
+pub use entity::SceneRef;
+pub use math::Float;
+pub use math::Vec2;
