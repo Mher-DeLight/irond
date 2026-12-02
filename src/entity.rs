@@ -1,3 +1,4 @@
+use crate::Float;
 use crate::comps::Component;
 
 pub struct Entity {
@@ -41,6 +42,19 @@ impl Entity {
     pub fn attach_comp<T: Component>(&mut self, comp: T) {
         self.comps.push(Box::new(comp));
     }
+
+    fn tick(&mut self, dt: Float) {
+        let component_count = self.comps.len();
+        let mut index = 0;
+
+        for _ in 0..component_count {
+            let comp = self.comps.remove(index);
+            comp.on_update(self, dt);
+            self.comps.insert(index.min(self.comps.len()), comp);
+            // is ordering at the end really necessary?
+            index += 1;
+        }
+    }
 }
 
 pub struct Scene {
@@ -64,6 +78,12 @@ impl Scene {
         self.children.push(child.clone());
         self.next_entity_id += 1;
         child
+    }
+
+    pub fn tick(&mut self, dt: Float) {
+        for child in &self.children {
+            child.borrow_mut().tick(dt);
+        }
     }
 }
 

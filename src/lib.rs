@@ -30,8 +30,11 @@ impl Context {
     pub fn stop(&mut self) {
         self.running = false;
     }
-    async fn tick(&mut self) {
+    async fn tick(&mut self, dt: Float) {
         self.new_drawing_frame();
+        for scene in &self.scenes {
+            scene.borrow_mut().tick(dt);
+        }
         next_frame().await;
     }
     pub fn new_scene(&mut self) -> entity::SceneRef {
@@ -46,9 +49,11 @@ impl Context {
     }
     pub async fn update<F: Fn(math::Float) -> bool>(&mut self, f: F) {
         while self.running() {
-            let dt = macroquad::time::get_frame_time();
-            let keep = f(dt as math::Float);
-            self.tick().await;
+            let dt = macroquad::time::get_frame_time() as Float;
+            let keep = f(dt);
+
+            self.tick(dt).await;
+
             if !keep {
                 self.stop();
             }

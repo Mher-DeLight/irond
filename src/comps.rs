@@ -28,7 +28,7 @@ pub struct RigidBody {
     pub velocity: Vec2,
 }
 impl Component for RigidBody {
-    fn on_update(&self, owner: &mut Entity, _dt: Float) {
+    fn on_update(&self, owner: &mut Entity, dt: Float) {
         let trfm = owner.get_comp_mut::<Transform>();
         if trfm.is_none() {
             return;
@@ -36,6 +36,6 @@ impl Component for RigidBody {
 
         let trfm = trfm.unwrap();
 
-        trfm.position += self.velocity;
+        trfm.position += self.velocity * dt;
     }
 }
