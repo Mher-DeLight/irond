@@ -1,6 +1,5 @@
 mod entity;
 mod math;
-use std::rc::Rc;
 
 use macroquad::window::{clear_background, next_frame};
 
