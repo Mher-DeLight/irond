@@ -20,7 +20,7 @@ pub struct Transform {
     pub rotation: Float,
 }
 impl Component for Transform {
-    fn on_update(&self, owner: &mut Entity, dt: Float) {}
+    fn on_update(&self, _owner: &mut Entity, _dt: Float) {}
 }
 
 #[derive(Debug, Clone, PartialEq, Default)]
