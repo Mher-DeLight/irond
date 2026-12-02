@@ -34,5 +34,5 @@ impl Scene {
 use std::cell::RefCell;
 use std::rc::Rc;
 
-type SceneRef = Rc<RefCell<Scene>>;
-type EntityRef = Rc<RefCell<Entity>>;
+pub type SceneRef = Rc<RefCell<Scene>>;
+pub type EntityRef = Rc<RefCell<Entity>>;

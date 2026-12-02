@@ -1,16 +1,22 @@
 mod entity;
 mod math;
+use std::rc::Rc;
+
 use macroquad::window::{clear_background, next_frame};
 
 pub struct Context {
     running: bool,
     bg_color: macroquad::color::Color,
+    scenes: Vec<entity::SceneRef>,
+    next_scene_id: u64,
 }
 impl Context {
     pub fn new() -> Self {
         let ctx = Self {
             running: true,
             bg_color: macroquad::color::BLACK,
+            scenes: Vec::new(),
+            next_scene_id: 0,
         };
         ctx.new_drawing_frame();
         ctx
@@ -24,5 +30,15 @@ impl Context {
     pub async fn tick(&self) {
         self.new_drawing_frame();
         next_frame().await;
+    }
+    pub fn new_scene(&mut self) -> entity::SceneRef {
+        use std::cell::RefCell;
+        use std::rc::Rc;
+        let id = self.next_scene_id;
+        let child: entity::SceneRef = Rc::new(RefCell::new(entity::Scene::new(id)));
+
+        self.scenes.push(child.clone());
+        self.next_scene_id += 1;
+        child
     }
 }
