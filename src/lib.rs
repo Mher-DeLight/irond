@@ -27,6 +27,9 @@ impl Context {
     pub fn running(&self) -> bool {
         self.running
     }
+    pub fn stop(&mut self) {
+        self.running = false;
+    }
     pub async fn tick(&self) {
         self.new_drawing_frame();
         next_frame().await;

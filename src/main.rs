@@ -8,6 +8,7 @@ async fn main() {
         let mut obj = obj.borrow_mut();
         println!("{}", obj.id);
 
+        ctx.stop();
         ctx.tick().await;
     }
 }
