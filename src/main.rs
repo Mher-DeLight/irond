@@ -1,4 +1,5 @@
 use irond::Vec2;
+use macroquad::color::RED;
 
 // todo: actually implement scene and context updates
 // making them call the update of every object and their
@@ -14,9 +15,11 @@ async fn main() {
     obj.borrow_mut()
         .attach_comp(irond::comps::RigidBody::default());
     obj.borrow_mut()
+        .attach_comp(irond::comps::RectRenderer::new(50.0, 50.0, RED));
+    obj.borrow_mut()
         .get_comp_mut::<irond::comps::RigidBody>()
         .unwrap()
-        .velocity = Vec2 { x: 5.0, y: 2.0 };
+        .velocity = Vec2 { x: 20.0, y: 10.0 };
 
     ctx.update(|_dt: irond::Float| {
         let obj = obj.borrow_mut();

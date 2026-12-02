@@ -1,6 +1,9 @@
 use crate::entity::Entity;
 use crate::math::Float;
 use crate::math::Vec2;
+use macroquad::color::Color;
+use macroquad::math::Rect;
+use macroquad::shapes::draw_rectangle;
 
 pub trait Component: std::any::Any + 'static {
     fn on_update(&self, owner: &mut Entity, dt: Float);
@@ -37,5 +40,38 @@ impl Component for RigidBody {
         let trfm = trfm.unwrap();
 
         trfm.position += self.velocity * dt;
+    }
+}
+
+#[derive(Debug, Clone, PartialEq, Default)]
+pub struct RectRenderer {
+    pub width: Float,
+    pub height: Float,
+    pub color: Color,
+}
+impl RectRenderer {
+    pub fn new(w: Float, h: Float, col: Color) -> Self {
+        Self {
+            width: w,
+            height: h,
+            color: col,
+        }
+    }
+}
+impl Component for RectRenderer {
+    fn on_update(&self, owner: &mut Entity, _dt: Float) {
+        let trfm = owner.get_comp_mut::<Transform>();
+        if trfm.is_none() {
+            return;
+        }
+        let trfm = trfm.unwrap();
+
+        draw_rectangle(
+            trfm.position.x as f32,
+            trfm.position.y as f32,
+            self.width as f32,
+            self.height as f32,
+            self.color,
+        );
     }
 }
