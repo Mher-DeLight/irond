@@ -16,9 +16,10 @@ async fn main() {
 
     ctx.update(|_dt: irond::Float| {
         let obj = obj.borrow_mut();
-        println!("{}", obj.id);
+        let trfm = obj.get_comp::<irond::comps::Transform>().unwrap();
+        println!("x: {} y: {}", trfm.position.x, trfm.position.y);
 
-        false
+        true
     })
     .await;
 }
