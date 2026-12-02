@@ -5,7 +5,7 @@ use macroquad::color::Color;
 use macroquad::shapes::draw_rectangle;
 
 pub trait Component: std::any::Any + 'static {
-    fn on_update(&self, owner: &mut Entity, dt: Float);
+    fn on_update(&mut self, owner: &mut Entity, dt: Float);
     /*
      * it's okay for it to mutably borrow its own owner
      * since the owner will call on_update of each trait
@@ -22,15 +22,16 @@ pub struct Transform {
     pub rotation: Float,
 }
 impl Component for Transform {
-    fn on_update(&self, _owner: &mut Entity, _dt: Float) {}
+    fn on_update(&mut self, _owner: &mut Entity, _dt: Float) {}
 }
 
 #[derive(Debug, Clone, PartialEq, Default)]
 pub struct RigidBody {
     pub velocity: Vec2,
+    pub acceleration: Vec2,
 }
 impl Component for RigidBody {
-    fn on_update(&self, owner: &mut Entity, dt: Float) {
+    fn on_update(&mut self, owner: &mut Entity, dt: Float) {
         let trfm = owner.get_comp_mut::<Transform>();
         if trfm.is_none() {
             return;
@@ -38,6 +39,7 @@ impl Component for RigidBody {
 
         let trfm = trfm.unwrap();
 
+        self.velocity += self.acceleration * dt;
         trfm.position += self.velocity * dt;
     }
 }
@@ -58,7 +60,7 @@ impl RectRenderer {
     }
 }
 impl Component for RectRenderer {
-    fn on_update(&self, owner: &mut Entity, _dt: Float) {
+    fn on_update(&mut self, owner: &mut Entity, _dt: Float) {
         let trfm = owner.get_comp_mut::<Transform>();
         if trfm.is_none() {
             return;

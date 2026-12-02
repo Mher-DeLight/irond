@@ -15,11 +15,11 @@ async fn main() {
     obj.borrow_mut()
         .attach_comp(irond::comps::RigidBody::default());
     obj.borrow_mut()
-        .attach_comp(irond::comps::RectRenderer::new(50.0, 50.0, RED));
+        .attach_comp(irond::comps::RectRenderer::new(10.0, 10.0, RED));
     obj.borrow_mut()
         .get_comp_mut::<irond::comps::RigidBody>()
         .unwrap()
-        .velocity = Vec2 { x: 20.0, y: 10.0 };
+        .acceleration = Vec2 { x: 0.0, y: 9.81 };
 
     ctx.update(|_dt: irond::Float| {
         let obj = obj.borrow_mut();

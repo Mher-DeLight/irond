@@ -48,7 +48,7 @@ impl Entity {
         let mut index = 0;
 
         for _ in 0..component_count {
-            let comp = self.comps.remove(index);
+            let mut comp = self.comps.remove(index);
             comp.on_update(self, dt);
             self.comps.insert(index.min(self.comps.len()), comp);
             // is ordering at the end really necessary?
