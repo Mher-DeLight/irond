@@ -21,3 +21,19 @@ pub struct Transform {
 impl Component for Transform {
     fn on_update(&self, owner: &mut Entity, dt: Float) {}
 }
+
+pub struct RigidBody {
+    pub velocity: Vec2,
+}
+impl Component for RigidBody {
+    fn on_update(&self, owner: &mut Entity, _dt: Float) {
+        let trfm = owner.get_comp::<Transform>();
+        if trfm.is_none() {
+            return;
+        }
+
+        let trfm = trfm.unwrap();
+
+        trfm.position += self.velocity;
+    }
+}
