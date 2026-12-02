@@ -2,7 +2,6 @@ use crate::entity::Entity;
 use crate::math::Float;
 use crate::math::Vec2;
 use macroquad::color::Color;
-use macroquad::math::Rect;
 use macroquad::shapes::draw_rectangle;
 
 pub trait Component: std::any::Any + 'static {
