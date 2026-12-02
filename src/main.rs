@@ -4,11 +4,11 @@ async fn main() {
     let scn = ctx.new_scene();
     let obj = scn.borrow_mut().spawn_entity();
 
-    while ctx.running() {
-        let mut obj = obj.borrow_mut();
+    ctx.update(|_dt: f64| {
+        let obj = obj.borrow_mut();
         println!("{}", obj.id);
 
-        ctx.stop();
-        ctx.tick().await;
-    }
+        false
+    })
+    .await;
 }

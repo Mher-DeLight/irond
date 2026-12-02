@@ -30,7 +30,7 @@ impl Context {
     pub fn stop(&mut self) {
         self.running = false;
     }
-    pub async fn tick(&self) {
+    async fn tick(&mut self) {
         self.new_drawing_frame();
         next_frame().await;
     }
@@ -43,5 +43,15 @@ impl Context {
         self.scenes.push(child.clone());
         self.next_scene_id += 1;
         child
+    }
+    pub async fn update<F: Fn(f64) -> bool>(&mut self, f: F) {
+        while self.running() {
+            let dt = macroquad::time::get_frame_time();
+            let keep = f(dt as f64);
+            self.tick().await;
+            if !keep {
+                self.stop();
+            }
+        }
     }
 }
