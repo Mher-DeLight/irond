@@ -9,7 +9,7 @@ impl Entity {
 
 pub struct Scene {
     pub id: u64,
-    pub children: Vec<Entity>,
+    pub children: Vec<EntityRef>,
     pub next_entity_id: u64,
 }
 impl Scene {
@@ -21,10 +21,18 @@ impl Scene {
         }
     }
 
-    pub fn spawn_entity(&mut self) -> u64 {
+    pub fn spawn_entity(&mut self) -> EntityRef {
         let id = self.next_entity_id;
-        self.children.push(Entity::new(id));
+        let child: EntityRef = Rc::new(RefCell::new(Entity::new(id)));
+
+        self.children.push(child.clone());
         self.next_entity_id += 1;
-        id
+        child
     }
 }
+
+use std::cell::RefCell;
+use std::rc::Rc;
+
+type SceneRef = Rc<RefCell<Scene>>;
+type EntityRef = Rc<RefCell<Entity>>;
