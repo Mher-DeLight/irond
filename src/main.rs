@@ -1,5 +1,4 @@
-use irond::Vec2;
-use irond::comps;
+use irond::{Vec2, comps, get_comp};
 
 #[irond::main("irond simulation")]
 async fn main() {
@@ -17,7 +16,7 @@ async fn main() {
 
     ctx.update(|_dt: irond::Float| {
         let obj = obj.borrow_mut();
-        let trfm = obj.get_comp::<irond::comps::Transform>().unwrap();
+        let trfm = get_comp!(obj, Transform).unwrap();
         println!("x: {} y: {}", trfm.position.x, trfm.position.y);
 
         true

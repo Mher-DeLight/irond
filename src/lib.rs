@@ -72,3 +72,17 @@ pub use math::Vec2;
 pub mod color {
     pub use macroquad::color::*;
 }
+
+#[macro_export]
+macro_rules! get_custom_comp {
+    ($obj:expr, $comp:path) => {
+        $obj.get_comp::<$comp>()
+    };
+}
+
+#[macro_export]
+macro_rules! get_comp {
+    ($obj:expr, $comp:ident) => {
+        $obj.get_comp::<irond::comps::$comp>()
+    };
+}
