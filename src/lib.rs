@@ -10,6 +10,7 @@ pub struct Context {
     bg_color: macroquad::color::Color,
     scenes: Vec<entity::SceneRef>,
     next_scene_id: u64,
+    active_scene_id: u64,
 }
 impl Context {
     pub fn new() -> Self {
@@ -19,6 +20,7 @@ impl Context {
             bg_color: macroquad::color::BLACK,
             scenes: Vec::new(),
             next_scene_id: 0,
+            active_scene_id: 0,
         };
         ctx.new_drawing_frame();
         ctx
@@ -46,10 +48,19 @@ impl Context {
         self.is_paused = false;
     }
 
+    pub fn set_active_scene_id(&mut self, new_id: u64) {
+        self.active_scene_id = new_id;
+    }
+
     async fn tick(&mut self, dt: Float) {
-        if !self.is_paused {
-            self.new_drawing_frame();
-            for scene in &self.scenes {
+        if self.is_paused {
+            next_frame().await;
+            return;
+        }
+
+        self.new_drawing_frame();
+        for scene in &self.scenes {
+            if scene.borrow().id == self.active_scene_id {
                 scene.borrow_mut().tick(dt);
             }
         }

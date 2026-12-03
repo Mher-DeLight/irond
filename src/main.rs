@@ -6,7 +6,7 @@ async fn main() {
     let scn = ctx.new_scene();
     let obj = scn.borrow_mut().spawn_entity();
     obj.borrow_mut()
-        .attach_comp(comps::Metadata::new("my object"))
+        .attach_comp(comps::Metadata::new("obj1"))
         .attach_comp(comps::Transform::default())
         .attach_comp(comps::RigidBody::default())
         .attach_comp(comps::CircleRenderer::new(10.0, irond::color::RED))
