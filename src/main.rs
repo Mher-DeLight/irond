@@ -12,13 +12,13 @@ async fn main() {
         .attach_comp(comps::CircleRenderer::new(10.0, irond::color::RED))
         .get_comp_mut::<comps::RigidBody>()
         .unwrap()
-        .acceleration = Vec2 { x: 0.0, y: 13.1 };
+        .acceleration = Vec2::new(0.0, 13.1);
     obj.borrow()
         .get_comp::<comps::Metadata>()
         .unwrap()
         .print_name();
 
-    ctx.update(|dt: irond::Float| {
+    ctx.update(|_dt| {
         irond::borrow_mutably!(obj);
 
         if irond::input::is_key_pressed(irond::input::KeyCode::Space) {

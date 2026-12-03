@@ -7,6 +7,12 @@ pub struct Vec2 {
     pub y: Float,
 }
 
+impl Vec2 {
+    pub fn new(x: Float, y: Float) -> Self {
+        Self { x: x, y: y }
+    }
+}
+
 macro_rules! impl_vec2_ops {
     ($($trait:ident, $method:ident, $assign_trait:ident, $assign_method:ident, $op:tt, $asop: tt);+) => {
         $(
