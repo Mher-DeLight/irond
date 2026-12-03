@@ -46,6 +46,18 @@ impl Entity {
         self // return self for chained attachments
     }
 
+    pub fn with_comp_mut<T: Component, F: Fn(&mut T)>(&mut self, f: F) {
+        if let Some(comp) = self.get_comp_mut::<T>() {
+            f(comp);
+        }
+    }
+
+    pub fn with_comp<T: Component, F: Fn(&T) -> ()>(&self, f: F) {
+        if let Some(comp) = self.get_comp::<T>() {
+            f(comp);
+        }
+    }
+
     fn tick(&mut self, dt: Float) {
         let component_count = self.comps.len();
         let mut index = 0;

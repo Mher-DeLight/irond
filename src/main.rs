@@ -21,11 +21,13 @@ async fn main() {
     ctx.update(|_dt| {
         irond::borrow_mutably!(obj);
 
-        if irond::input::is_key_pressed(irond::input::KeyCode::Space) {
-            let rgdby = obj.get_comp_mut::<comps::RigidBody>().unwrap();
-            rgdby.apply_impulse(Vec2 { x: 50.0, y: -100.0 });
+        if !irond::input::is_key_pressed(irond::input::KeyCode::Space) {
+            return true;
         }
 
+        obj.with_comp_mut(|comp: &mut comps::RigidBody| {
+            comp.apply_impulse(Vec2 { x: 50.0, y: -100.0 })
+        });
         true // keep going
     })
     .await;
