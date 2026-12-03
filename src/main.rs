@@ -1,4 +1,4 @@
-use irond::{Vec2, comps, get_comp};
+use irond::{Vec2, comps};
 
 #[irond::main("irond simulation")]
 async fn main() {
@@ -8,18 +8,10 @@ async fn main() {
     obj.borrow_mut()
         .attach_comp(comps::Transform::default())
         .attach_comp(comps::RigidBody::default())
-        .attach_comp(comps::CircleRenderer::new(10.0, irond::color::RED));
-    obj.borrow_mut()
+        .attach_comp(comps::CircleRenderer::new(10.0, irond::color::RED))
         .get_comp_mut::<comps::RigidBody>()
         .unwrap()
         .acceleration = Vec2 { x: 0.0, y: 9.81 };
 
-    ctx.update(|_dt: irond::Float| {
-        irond::borrow_mutably!(obj);
-
-        let trfm = get_comp!(obj, Transform).unwrap();
-
-        true
-    })
-    .await;
+    ctx.update(|_dt: irond::Float| true).await;
 }
