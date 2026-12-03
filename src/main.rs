@@ -8,7 +8,7 @@ async fn main() {
     obj.borrow_mut()
         .attach_comp(comps::Transform::default())
         .attach_comp(comps::RigidBody::default())
-        .attach_comp(comps::RectRenderer::new(10.0, 10.0, irond::color::RED));
+        .attach_comp(comps::CircleRenderer::new(10.0, irond::color::RED));
     obj.borrow_mut()
         .get_comp_mut::<comps::RigidBody>()
         .unwrap()

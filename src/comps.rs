@@ -2,6 +2,7 @@ use crate::entity::Entity;
 use crate::math::Float;
 use crate::math::Vec2;
 use macroquad::color::Color;
+use macroquad::shapes::draw_circle;
 use macroquad::shapes::draw_rectangle;
 
 pub trait Component: std::any::Any + 'static {
@@ -74,5 +75,30 @@ impl Component for RectRenderer {
             self.height as f32,
             self.color,
         );
+    }
+}
+
+#[derive(Debug, Clone, PartialEq, Default)]
+pub struct CircleRenderer {
+    pub radius: Float,
+    pub color: Color,
+}
+impl CircleRenderer {
+    pub fn new(r: Float, col: Color) -> Self {
+        Self {
+            radius: r,
+            color: col,
+        }
+    }
+}
+impl Component for CircleRenderer {
+    fn on_update(&mut self, owner: &mut Entity, _dt: Float) {
+        let trfm = owner.get_comp_mut::<Transform>();
+        if trfm.is_none() {
+            return;
+        }
+        let pos = trfm.unwrap().position;
+
+        draw_circle(pos.x as f32, pos.y as f32, self.radius as f32, self.color);
     }
 }
