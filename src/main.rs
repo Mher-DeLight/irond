@@ -12,7 +12,7 @@ async fn main() {
         .attach_comp(comps::CircleRenderer::new(10.0, irond::color::RED))
         .get_comp_mut::<comps::RigidBody>()
         .unwrap()
-        .acceleration = Vec2::new(0.0, 13.1);
+        .acceleration = Vec2::DOWN * 13.0;
     obj.borrow()
         .get_comp::<comps::Metadata>()
         .unwrap()

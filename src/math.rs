@@ -11,6 +11,13 @@ impl Vec2 {
     pub fn new(x: Float, y: Float) -> Self {
         Self { x: x, y: y }
     }
+
+    pub const ZERO: Self = Self { x: 0.0, y: 0.0 };
+    pub const UP: Self = Self { x: 0.0, y: -1.0 };
+    pub const DOWN: Self = Self { x: 0.0, y: 1.0 };
+    pub const RIGHT: Self = Self { x: 1.0, y: 0.0 };
+    pub const LEFT: Self = Self { x: -1.0, y: 0.0 };
+    pub const ONE: Self = Self { x: 1.0, y: 1.0 };
 }
 
 macro_rules! impl_vec2_ops {
