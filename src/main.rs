@@ -19,13 +19,7 @@ async fn main() {
         .print_name();
 
     ctx.update(|dt: irond::Float| {
-        // borrow_mutably! borrows the object for the duration of one frame
-        // so the scene can actually call the component updates at the end
-        // of the frame.
         irond::borrow_mutably!(obj);
-
-        let trfm = obj.get_comp_mut::<comps::Transform>().unwrap();
-        trfm.position.x += 5.0 * dt; // manually adjust position as an example
 
         true // keep going
     })

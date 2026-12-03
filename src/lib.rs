@@ -101,6 +101,9 @@ pub use math::Vec2;
 pub mod color {
     pub use macroquad::color::*;
 }
+pub mod input {
+    pub use macroquad::input::*;
+}
 
 #[macro_export]
 macro_rules! get_custom_comp {
