@@ -18,7 +18,6 @@ async fn main() {
         irond::borrow_mutably!(obj);
 
         let trfm = get_comp!(obj, Transform).unwrap();
-        println!("x: {} y: {}", trfm.position.x, trfm.position.y);
 
         true
     })
