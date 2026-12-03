@@ -8,6 +8,9 @@ use macroquad::shapes::draw_rectangle;
 pub trait Component: std::any::Any + 'static {
     fn on_attach(&mut self, _owner: &mut Entity) {}
     fn on_update(&mut self, _owner: &mut Entity, _dt: Float) {}
+    fn on_update_with_scale(&mut self, owner: &mut Entity, dt: Float, _pixels_per_meter: Float) {
+        self.on_update(owner, dt);
+    }
     /*
      * it's okay for it to mutably borrow its own owner
      * since the owner will call on_update of each trait
@@ -98,7 +101,7 @@ impl RectRenderer {
     }
 }
 impl Component for RectRenderer {
-    fn on_update(&mut self, owner: &mut Entity, _dt: Float) {
+    fn on_update_with_scale(&mut self, owner: &mut Entity, _dt: Float, pixels_per_meter: Float) {
         let trfm = owner.get_comp_mut::<Transform>();
         if trfm.is_none() {
             return;
@@ -106,10 +109,10 @@ impl Component for RectRenderer {
         let trfm = trfm.unwrap();
 
         draw_rectangle(
-            trfm.position.x as f32,
-            trfm.position.y as f32,
-            self.width as f32,
-            self.height as f32,
+            (trfm.position.x * pixels_per_meter) as f32,
+            (trfm.position.y * pixels_per_meter) as f32,
+            (self.width * pixels_per_meter) as f32,
+            (self.height * pixels_per_meter) as f32,
             self.color,
         );
     }
@@ -129,13 +132,18 @@ impl CircleRenderer {
     }
 }
 impl Component for CircleRenderer {
-    fn on_update(&mut self, owner: &mut Entity, _dt: Float) {
+    fn on_update_with_scale(&mut self, owner: &mut Entity, _dt: Float, pixels_per_meter: Float) {
         let trfm = owner.get_comp_mut::<Transform>();
         if trfm.is_none() {
             return;
         }
         let pos = trfm.unwrap().position;
 
-        draw_circle(pos.x as f32, pos.y as f32, self.radius as f32, self.color);
+        draw_circle(
+            (pos.x * pixels_per_meter) as f32,
+            (pos.y * pixels_per_meter) as f32,
+            (self.radius * pixels_per_meter) as f32,
+            self.color,
+        );
     }
 }

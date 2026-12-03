@@ -1,4 +1,4 @@
-use crate::math::Float;
+use crate::math::{DEF_PIXELS_PER_METER, Float};
 use crate::{entity, math};
 use macroquad::window::{clear_background, next_frame};
 
@@ -9,6 +9,7 @@ pub struct Context {
     scenes: Vec<entity::SceneRef>,
     next_scene_id: u64,
     active_scene_id: u64,
+    pixels_per_meter: Float,
 }
 impl Context {
     pub fn new() -> Self {
@@ -19,6 +20,7 @@ impl Context {
             scenes: Vec::new(),
             next_scene_id: 0,
             active_scene_id: 0,
+            pixels_per_meter: DEF_PIXELS_PER_METER,
         };
         ctx.new_drawing_frame();
         ctx
@@ -50,6 +52,11 @@ impl Context {
         self.active_scene_id = new_id;
     }
 
+    pub fn set_pixels_per_meter(&mut self, pixels_per_meter: Float) {
+        assert!(pixels_per_meter.is_finite() && pixels_per_meter > 0.0);
+        self.pixels_per_meter = pixels_per_meter;
+    }
+
     async fn tick(&mut self, dt: Float) {
         if self.is_paused {
             next_frame().await;
@@ -59,7 +66,9 @@ impl Context {
         self.new_drawing_frame();
         for scene in &self.scenes {
             if scene.borrow().id == self.active_scene_id {
-                scene.borrow_mut().tick(dt);
+                scene
+                    .borrow_mut()
+                    .tick_with_scale(dt, self.pixels_per_meter);
             }
         }
         next_frame().await;

@@ -1,5 +1,5 @@
-use crate::Float;
 use crate::comps::Component;
+use crate::{DEF_PIXELS_PER_METER, Float};
 
 pub struct Entity {
     pub id: u64,
@@ -58,13 +58,13 @@ impl Entity {
         }
     }
 
-    fn tick(&mut self, dt: Float) {
+    fn tick(&mut self, dt: Float, pixels_per_meter: Float) {
         let component_count = self.comps.len();
         let mut index = 0;
 
         for _ in 0..component_count {
             let mut comp = self.comps.remove(index);
-            comp.on_update(self, dt);
+            comp.on_update_with_scale(self, dt, pixels_per_meter);
             self.comps.insert(index.min(self.comps.len()), comp);
             // is ordering at the end really necessary?
             index += 1;
@@ -96,8 +96,12 @@ impl Scene {
     }
 
     pub fn tick(&mut self, dt: Float) {
+        self.tick_with_scale(dt, DEF_PIXELS_PER_METER);
+    }
+
+    pub(crate) fn tick_with_scale(&mut self, dt: Float, pixels_per_meter: Float) {
         for child in &self.children {
-            child.borrow_mut().tick(dt);
+            child.borrow_mut().tick(dt, pixels_per_meter);
         }
     }
 }

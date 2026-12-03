@@ -10,6 +10,7 @@ pub use entity::Scene;
 pub use entity::SceneRef;
 pub use macroquad::main;
 pub use math::Float;
+pub use math::DEF_PIXELS_PER_METER;
 pub use math::Vec2;
 pub mod color {
     pub use macroquad::color::*;

@@ -9,10 +9,10 @@ async fn main() {
         .attach_comp(comps::Metadata::new("obj1"))
         .attach_comp(comps::Transform::default())
         .attach_comp(comps::RigidBody::new(1.0))
-        .attach_comp(comps::CircleRenderer::new(10.0, irond::color::RED))
+        .attach_comp(comps::CircleRenderer::new(0.5, irond::color::RED))
         .get_comp_mut::<comps::RigidBody>()
         .unwrap()
-        .acceleration = Vec2::DOWN * 13.0;
+        .acceleration = Vec2::DOWN * 9.81;
     obj.borrow()
         .get_comp::<comps::Metadata>()
         .unwrap()
@@ -26,7 +26,7 @@ async fn main() {
         }
 
         obj.with_comp_mut(|comp: &mut comps::RigidBody| {
-            comp.apply_impulse(Vec2 { x: 50.0, y: -100.0 })
+            comp.apply_impulse(Vec2 { x: 1.0, y: -3.0 })
         });
         true // keep going
     })
