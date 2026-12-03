@@ -15,7 +15,8 @@ async fn main() {
         .acceleration = Vec2 { x: 0.0, y: 9.81 };
 
     ctx.update(|_dt: irond::Float| {
-        let obj = obj.borrow_mut();
+        irond::borrow_mutably!(obj);
+
         let trfm = get_comp!(obj, Transform).unwrap();
         println!("x: {} y: {}", trfm.position.x, trfm.position.y);
 

@@ -86,3 +86,12 @@ macro_rules! get_comp {
         $obj.get_comp::<irond::comps::$comp>()
     };
 }
+
+#[macro_export]
+macro_rules! borrow_mutably {
+    ($($arg:ident),* $(,)?) => {
+        $(
+            let mut $arg = $arg.borrow_mut();
+        )*
+    };
+}
