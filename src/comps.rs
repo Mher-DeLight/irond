@@ -6,8 +6,8 @@ use macroquad::shapes::draw_circle;
 use macroquad::shapes::draw_rectangle;
 
 pub trait Component: std::any::Any + 'static {
-    fn on_attach(&mut self, owner: &mut Entity) {}
-    fn on_update(&mut self, owner: &mut Entity, dt: Float) {}
+    fn on_attach(&mut self, _owner: &mut Entity) {}
+    fn on_update(&mut self, _owner: &mut Entity, _dt: Float) {}
     /*
      * it's okay for it to mutably borrow its own owner
      * since the owner will call on_update of each trait
