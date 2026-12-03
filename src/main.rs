@@ -13,20 +13,40 @@ async fn main() {
         .get_comp_mut::<comps::RigidBody>()
         .unwrap()
         .acceleration = Vec2::DOWN * 9.81;
+    obj.borrow_mut()
+        .get_comp_mut::<comps::RigidBody>()
+        .unwrap()
+        .velocity += Vec2::RIGHT * 5.0;
     obj.borrow()
         .get_comp::<comps::Metadata>()
         .unwrap()
         .print_name();
 
+    obj.borrow_mut()
+        .with_comp_mut(|comp: &mut comps::Transform| {
+            comp.position = ctx.screen_center_m();
+        });
+
+    let screen_dim = ctx.screen_dimensions_m();
+    const RADIUS: irond::Float = 0.5;
+
     ctx.update(|_dt| {
         irond::borrow_for_frame!(obj);
 
-        if !irond::input::is_key_pressed(irond::input::KeyCode::Space) {
-            return true;
-        }
-
+        let pos = obj.get_comp::<comps::Transform>().unwrap().position;
         obj.with_comp_mut(|comp: &mut comps::RigidBody| {
-            comp.apply_impulse(Vec2 { x: 1.0, y: -3.0 })
+            if pos.y + RADIUS >= screen_dim.y {
+                comp.velocity.y *= -1.0;
+            }
+            if pos.x + RADIUS >= screen_dim.x {
+                comp.velocity.x *= -1.0;
+            }
+            if pos.y - RADIUS <= 0.0 {
+                comp.velocity.y *= -1.0;
+            }
+            if pos.x - RADIUS <= 0.0 {
+                comp.velocity.x *= -1.0;
+            }
         });
         true // keep going
     })
