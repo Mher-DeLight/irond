@@ -57,6 +57,35 @@ impl Context {
         self.pixels_per_meter = pixels_per_meter;
     }
 
+    pub fn screen_height_px() -> Float {
+        macroquad::window::screen_height() as Float
+    }
+    pub fn screen_width_px() -> Float {
+        macroquad::window::screen_width() as Float
+    }
+    pub fn screen_center_px() -> math::Vec2 {
+        math::Vec2::new(
+            Self::screen_width_px() / 2.0,
+            Self::screen_height_px() / 2.0,
+        )
+    }
+    pub fn screen_dimensions_px() -> math::Vec2 {
+        math::Vec2::new(Self::screen_width_px(), Self::screen_height_px())
+    }
+
+    pub fn screen_height_m(&self) -> Float {
+        Context::screen_height_px() / self.pixels_per_meter
+    }
+    pub fn screen_width_m(&self) -> Float {
+        Context::screen_width_px() / self.pixels_per_meter
+    }
+    pub fn screen_center_m(&self) -> math::Vec2 {
+        math::Vec2::new(self.screen_width_m() / 2.0, self.screen_height_m() / 2.0)
+    }
+    pub fn screen_dimensions_m(&self) -> math::Vec2 {
+        math::Vec2::new(self.screen_width_m(), self.screen_height_m())
+    }
+
     async fn tick(&mut self, dt: Float) {
         if self.is_paused {
             next_frame().await;
