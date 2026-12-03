@@ -43,10 +43,30 @@ pub struct Transform {
 }
 impl Component for Transform {}
 
-#[derive(Debug, Clone, PartialEq, Default)]
+#[derive(Debug, Clone, PartialEq)]
 pub struct RigidBody {
     pub velocity: Vec2,
     pub acceleration: Vec2,
+    pub inv_mass: Float,
+}
+impl RigidBody {
+    pub fn new(mass: Float) -> Self {
+        Self {
+            velocity: Vec2 { x: 0.0, y: 0.0 },
+            acceleration: Vec2 { x: 0.0, y: 0.0 },
+            inv_mass: 1.0 / mass,
+        }
+    }
+    pub fn mass(&self) -> Float {
+        1.0 / self.inv_mass
+    }
+
+    pub fn apply_force(&mut self, force: Vec2) {
+        self.acceleration += force * self.inv_mass;
+    }
+    pub fn apply_impulse(&mut self, impulse: Vec2) {
+        self.velocity += impulse * self.inv_mass;
+    }
 }
 impl Component for RigidBody {
     fn on_update(&mut self, owner: &mut Entity, dt: Float) {
