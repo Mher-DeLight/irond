@@ -18,6 +18,24 @@ pub trait Component: std::any::Any + 'static {
 
 // built-in components
 #[derive(Debug, Clone, PartialEq, Default)]
+pub struct Metadata {
+    pub name: String,
+}
+impl Metadata {
+    pub fn new(name: &str) -> Self {
+        Self {
+            name: name.to_string(),
+        }
+    }
+
+    pub fn print_name(&self) {
+        // mainly for debugging
+        println!("{}", self.name);
+    }
+}
+impl Component for Metadata {}
+
+#[derive(Debug, Clone, PartialEq, Default)]
 pub struct Transform {
     pub position: Vec2,
     pub scale: Vec2,
