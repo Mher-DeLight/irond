@@ -13,5 +13,16 @@ async fn main() {
         .unwrap()
         .acceleration = Vec2 { x: 0.0, y: 9.81 };
 
-    ctx.update(|_dt: irond::Float| true).await;
+    ctx.update(|dt: irond::Float| {
+        // borrow_mutably! borrows the object for the duration of one frame
+        // so the scene can actually call the component updates at the end
+        // of the frame.
+        irond::borrow_mutably!(obj);
+
+        let trfm = obj.get_comp_mut::<comps::Transform>().unwrap();
+        trfm.position.x += 5.0 * dt; // manually adjust position as an example
+
+        true // keep going
+    })
+    .await;
 }
