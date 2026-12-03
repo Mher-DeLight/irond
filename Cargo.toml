@@ -2,6 +2,8 @@
 name = "irond"
 version = "0.1.0"
 edition = "2024"
+description = "A simple 2d physics simulator with macroquad."
+license = "GPL-3.0-or-later"
 
 [dependencies]
 macroquad = "0.4.16"
