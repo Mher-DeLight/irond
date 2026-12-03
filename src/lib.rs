@@ -5,7 +5,8 @@ mod math;
 use macroquad::window::{clear_background, next_frame};
 
 pub struct Context {
-    running: bool,
+    did_exit: bool,
+    is_paused: bool,
     bg_color: macroquad::color::Color,
     scenes: Vec<entity::SceneRef>,
     next_scene_id: u64,
@@ -13,7 +14,8 @@ pub struct Context {
 impl Context {
     pub fn new() -> Self {
         let ctx = Self {
-            running: true,
+            did_exit: true,
+            is_paused: false,
             bg_color: macroquad::color::BLACK,
             scenes: Vec::new(),
             next_scene_id: 0,
@@ -24,16 +26,32 @@ impl Context {
     fn new_drawing_frame(&self) {
         clear_background(self.bg_color);
     }
-    pub fn running(&self) -> bool {
-        self.running
+    pub fn is_alive(&self) -> bool {
+        self.did_exit
     }
-    pub fn stop(&mut self) {
-        self.running = false;
+    pub fn exit(&mut self) {
+        self.did_exit = false;
     }
+
+    pub fn is_running(&self) -> bool {
+        !self.is_paused
+    }
+    pub fn is_paused(&self) -> bool {
+        self.is_paused
+    }
+    pub fn pause(&mut self) {
+        self.is_paused = true;
+    }
+    pub fn resume(&mut self) {
+        self.is_paused = false;
+    }
+
     async fn tick(&mut self, dt: Float) {
-        self.new_drawing_frame();
-        for scene in &self.scenes {
-            scene.borrow_mut().tick(dt);
+        if !self.is_paused {
+            self.new_drawing_frame();
+            for scene in &self.scenes {
+                scene.borrow_mut().tick(dt);
+            }
         }
         next_frame().await;
     }
@@ -48,14 +66,14 @@ impl Context {
         child
     }
     pub async fn update<F: Fn(math::Float) -> bool>(&mut self, f: F) {
-        while self.running() {
+        while self.is_alive() {
             let dt = macroquad::time::get_frame_time() as Float;
             let keep = f(dt);
 
             self.tick(dt).await;
 
             if !keep {
-                self.stop();
+                self.exit();
             }
         }
     }
