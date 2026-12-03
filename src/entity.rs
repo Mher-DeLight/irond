@@ -40,7 +40,9 @@ impl Entity {
     }
 
     pub fn attach_comp<T: Component>(&mut self, comp: T) -> &mut Self {
-        self.comps.push(Box::new(comp));
+        let mut cmp = Box::new(comp);
+        cmp.on_attach(self);
+        self.comps.push(cmp);
         self // return self for chained attachments
     }
 
