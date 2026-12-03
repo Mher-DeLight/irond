@@ -19,7 +19,7 @@ async fn main() {
         .print_name();
 
     ctx.update(|_dt| {
-        irond::borrow_mutably!(obj);
+        irond::borrow_for_frame!(obj);
 
         if !irond::input::is_key_pressed(irond::input::KeyCode::Space) {
             return true;

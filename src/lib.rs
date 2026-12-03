@@ -120,7 +120,7 @@ macro_rules! get_comp {
 }
 
 #[macro_export]
-macro_rules! borrow_mutably {
+macro_rules! borrow_for_frame {
     ($($arg:ident),* $(,)?) => {
         $(
             let mut $arg = $arg.borrow_mut();
