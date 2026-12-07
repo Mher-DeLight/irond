@@ -57,7 +57,7 @@ impl RigidBody {
         Self {
             velocity: Vec2 { x: 0.0, y: 0.0 },
             acceleration: Vec2 { x: 0.0, y: 0.0 },
-            inv_mass: 1.0 / mass,
+            inv_mass: if mass == 0.0 { 0.0 } else { 1.0 / mass },
         }
     }
 
