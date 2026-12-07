@@ -3,6 +3,7 @@ use irond::{Vec2, comps};
 #[irond::main("irond simulation")]
 async fn main() {
     let mut ctx = irond::Context::new();
+    ctx.bg_color = irond::color::WHITE;
     let scn = ctx.new_scene();
     let obj = scn.borrow_mut().spawn_entity();
     obj.borrow_mut()
@@ -36,16 +37,16 @@ async fn main() {
         let pos = obj.get_comp::<comps::Transform>().unwrap().position;
         obj.with_comp_mut(|comp: &mut comps::RigidBody| {
             if pos.y + RADIUS >= screen_dim.y {
-                comp.velocity.y *= -1.0;
+                comp.velocity.y = comp.velocity.y.abs() * -1.0;
             }
             if pos.x + RADIUS >= screen_dim.x {
-                comp.velocity.x *= -1.0;
+                comp.velocity.x = comp.velocity.x.abs() * -1.0;
             }
             if pos.y - RADIUS <= 0.0 {
-                comp.velocity.y *= -1.0;
+                comp.velocity.y = comp.velocity.y.abs() * 1.0;
             }
             if pos.x - RADIUS <= 0.0 {
-                comp.velocity.x *= -1.0;
+                comp.velocity.x = comp.velocity.x.abs() * 1.0;
             }
         });
         true // keep going

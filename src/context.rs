@@ -4,12 +4,12 @@ use macroquad::window::{clear_background, next_frame};
 
 pub struct Context {
     did_exit: bool,
-    is_paused: bool,
-    bg_color: macroquad::color::Color,
+    pub is_paused: bool,
+    pub bg_color: macroquad::color::Color,
     scenes: Vec<entity::SceneRef>,
     next_scene_id: u64,
-    active_scene_id: u64,
-    pixels_per_meter: Float,
+    pub active_scene_id: u64,
+    pub pixels_per_meter: Float,
 }
 impl Context {
     pub fn new() -> Self {
