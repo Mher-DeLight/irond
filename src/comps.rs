@@ -60,6 +60,26 @@ impl RigidBody {
             inv_mass: 1.0 / mass,
         }
     }
+
+    // with- methods
+    pub fn with_velocity(mut self, v: Vec2) -> Self {
+        self.velocity = v;
+        self
+    }
+    pub fn with_acceleration(mut self, a: Vec2) -> Self {
+        self.acceleration = a;
+        self
+    }
+    pub fn with_mass(mut self, m: Float) -> Self {
+        if m == 0.0 {
+            self.inv_mass = 0.0;
+        } else {
+            self.inv_mass = 1.0 / m;
+        }
+        self
+    }
+
+    // physics
     pub fn mass(&self) -> Float {
         1.0 / self.inv_mass
     }
