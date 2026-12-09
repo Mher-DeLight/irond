@@ -1,4 +1,4 @@
-use irond::{borrow_for_frame, comps};
+use irond::{Vec2, borrow_for_frame, comps};
 
 #[irond::main("irond simulation")]
 async fn main() {
@@ -8,7 +8,12 @@ async fn main() {
     obj.borrow_mut()
         .attach_comp(comps::Metadata::new("obj1"))
         .attach_comp(comps::Transform::default())
-        .attach_comp(comps::CircleRenderer::new(0.5, irond::color::RED));
+        .attach_comp(comps::CircleRenderer::new(0.5, irond::color::RED))
+        .attach_comp(
+            comps::RigidBody::new(1.0)
+                .with_acceleration(Vec2::DOWN * 9.81)
+                .with_velocity(Vec2::LEFT * 5.0),
+        );
 
     obj.borrow_mut()
         .with_comp_mut(|comp: &mut comps::Transform| {
@@ -20,7 +25,12 @@ async fn main() {
     obj2.borrow_mut()
         .attach_comp(comps::Metadata::new("obj2"))
         .attach_comp(comps::Transform::default())
-        .attach_comp(comps::CircleRenderer::new(1.0, irond::color::BLUE));
+        .attach_comp(comps::CircleRenderer::new(1.0, irond::color::BLUE))
+        .attach_comp(
+            comps::RigidBody::new(1.0)
+                .with_acceleration(Vec2::DOWN * 9.81)
+                .with_velocity(Vec2::RIGHT * 5.0),
+        );
 
     obj.borrow_mut()
         .with_comp_mut(|comp: &mut comps::Transform| {
