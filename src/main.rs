@@ -1,4 +1,4 @@
-use irond::comps;
+use irond::{borrow_for_frame, comps};
 
 #[irond::main("irond simulation")]
 async fn main() {
@@ -26,4 +26,16 @@ async fn main() {
         .with_comp_mut(|comp: &mut comps::Transform| {
             comp.position = ctx.screen_center_m();
         });
+
+    ctx.on_scene_change(|from, to| {
+        println!("changed scene from scene id {} to scene id {}", from, to)
+    });
+
+    irond::mainloop!(ctx, {
+        borrow_for_frame!(obj, obj2);
+
+        if irond::input::is_key_pressed(irond::input::KeyCode::Space) {
+            ctx.set_active_scene_id(1 - ctx.active_scene_id);
+        }
+    });
 }

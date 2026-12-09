@@ -89,7 +89,7 @@ impl Context {
         math::Vec2::new(self.screen_width_m(), self.screen_height_m())
     }
 
-    async fn tick(&mut self, dt: Float) {
+    pub async fn tick(&mut self, dt: Float) {
         if self.is_paused {
             next_frame().await;
             return;
@@ -126,6 +126,9 @@ impl Context {
                 self.exit();
             }
         }
+    }
+    pub fn dt(&self) -> Float {
+        macroquad::time::get_frame_time() as Float
     }
     pub fn on_scene_change<F: Fn(u64, u64) -> () + 'static>(&mut self, func: F) {
         self.on_scene_change_func = Box::new(func);

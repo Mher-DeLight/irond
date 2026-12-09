@@ -9,8 +9,8 @@ pub use entity::EntityRef;
 pub use entity::Scene;
 pub use entity::SceneRef;
 pub use macroquad::main;
-pub use math::Float;
 pub use math::DEF_PIXELS_PER_METER;
+pub use math::Float;
 pub use math::Vec2;
 pub mod color {
     pub use macroquad::color::*;
@@ -39,5 +39,22 @@ macro_rules! borrow_for_frame {
         $(
             let mut $arg = $arg.borrow_mut();
         )*
+    };
+}
+
+#[macro_export]
+macro_rules! mainloop {
+    ($ctx:ident, $body:block) => {
+        loop {
+            {
+                $body
+            };
+
+            $ctx.tick($ctx.dt()).await;
+
+            if !$ctx.is_alive() {
+                break;
+            }
+        }
     };
 }
