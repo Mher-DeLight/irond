@@ -32,7 +32,7 @@ async fn main() {
                 .with_velocity(Vec2::RIGHT * 5.0),
         );
 
-    obj.borrow_mut()
+    obj2.borrow_mut()
         .with_comp_mut(|comp: &mut comps::Transform| {
             comp.position = ctx.screen_center_m();
         });
