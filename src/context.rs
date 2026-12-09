@@ -10,6 +10,7 @@ pub struct Context {
     next_scene_id: u64,
     pub active_scene_id: u64,
     pub pixels_per_meter: Float,
+    on_scene_change_func: Box<dyn Fn(u64, u64) -> ()>,
 }
 impl Context {
     pub fn new() -> Self {
@@ -21,6 +22,7 @@ impl Context {
             next_scene_id: 0,
             active_scene_id: 0,
             pixels_per_meter: DEF_PIXELS_PER_METER,
+            on_scene_change_func: Box::new(|_from, _to| {}),
         };
         ctx.new_drawing_frame();
         ctx
@@ -49,6 +51,7 @@ impl Context {
     }
 
     pub fn set_active_scene_id(&mut self, new_id: u64) {
+        (self.on_scene_change_func)(self.active_scene_id, new_id);
         self.active_scene_id = new_id;
     }
 
@@ -112,7 +115,7 @@ impl Context {
         self.next_scene_id += 1;
         child
     }
-    pub async fn update<F: Fn(math::Float) -> bool>(&mut self, f: F) {
+    pub async fn update<F: FnMut(math::Float) -> bool>(&mut self, mut f: F) {
         while self.is_alive() {
             let dt = macroquad::time::get_frame_time() as Float;
             let keep = f(dt);
@@ -123,5 +126,8 @@ impl Context {
                 self.exit();
             }
         }
+    }
+    pub fn on_scene_change<F: Fn(u64, u64) -> () + 'static>(&mut self, func: F) {
+        self.on_scene_change_func = Box::new(func);
     }
 }

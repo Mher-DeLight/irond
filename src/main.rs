@@ -1,4 +1,4 @@
-use irond::{Vec2, comps};
+use irond::comps;
 
 #[irond::main("irond simulation")]
 async fn main() {
@@ -8,11 +8,6 @@ async fn main() {
     obj.borrow_mut()
         .attach_comp(comps::Metadata::new("obj1"))
         .attach_comp(comps::Transform::default())
-        .attach_comp(
-            comps::RigidBody::new(1.0)
-                .with_velocity(Vec2::RIGHT * 5.0)
-                .with_acceleration(Vec2::DOWN * 9.91),
-        )
         .attach_comp(comps::CircleRenderer::new(0.5, irond::color::RED));
 
     obj.borrow_mut()
@@ -20,28 +15,15 @@ async fn main() {
             comp.position = ctx.screen_center_m();
         });
 
-    let screen_dim = ctx.screen_dimensions_m();
-    const RADIUS: irond::Float = 0.5;
+    let scn2 = ctx.new_scene();
+    let obj2 = scn2.borrow_mut().spawn_entity();
+    obj2.borrow_mut()
+        .attach_comp(comps::Metadata::new("obj2"))
+        .attach_comp(comps::Transform::default())
+        .attach_comp(comps::CircleRenderer::new(1.0, irond::color::BLUE));
 
-    ctx.update(|_dt| {
-        irond::borrow_for_frame!(obj);
-
-        let pos = obj.get_comp::<comps::Transform>().unwrap().position;
-        obj.with_comp_mut(|comp: &mut comps::RigidBody| {
-            if pos.y + RADIUS >= screen_dim.y {
-                comp.velocity.y = comp.velocity.y.abs() * -1.0;
-            }
-            if pos.x + RADIUS >= screen_dim.x {
-                comp.velocity.x = comp.velocity.x.abs() * -1.0;
-            }
-            if pos.y - RADIUS <= 0.0 {
-                comp.velocity.y = comp.velocity.y.abs() * 1.0;
-            }
-            if pos.x - RADIUS <= 0.0 {
-                comp.velocity.x = comp.velocity.x.abs() * 1.0;
-            }
+    obj.borrow_mut()
+        .with_comp_mut(|comp: &mut comps::Transform| {
+            comp.position = ctx.screen_center_m();
         });
-        true // keep going
-    })
-    .await;
 }
