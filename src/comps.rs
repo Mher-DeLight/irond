@@ -93,12 +93,9 @@ impl RigidBody {
 }
 impl Component for RigidBody {
     fn on_update(&mut self, owner: &mut Entity, dt: Float) {
-        let trfm = owner.get_comp_mut::<Transform>();
-        if trfm.is_none() {
+        let Some(trfm) = owner.get_comp_mut::<Transform>() else {
             return;
-        }
-
-        let trfm = trfm.unwrap();
+        };
 
         // semi-implicit Euler integration
         self.velocity += self.acceleration * dt;
@@ -123,15 +120,14 @@ impl RectRenderer {
 }
 impl Component for RectRenderer {
     fn on_update_with_scale(&mut self, owner: &mut Entity, _dt: Float, pixels_per_meter: Float) {
-        let trfm = owner.get_comp_mut::<Transform>();
-        if trfm.is_none() {
+        let Some(trfm) = owner.get_comp_mut::<Transform>() else {
             return;
-        }
-        let trfm = trfm.unwrap();
+        };
+        let pos = trfm.position;
 
         draw_rectangle(
-            (trfm.position.x * pixels_per_meter) as f32,
-            (trfm.position.y * pixels_per_meter) as f32,
+            (pos.x * pixels_per_meter) as f32,
+            (pos.y * pixels_per_meter) as f32,
             (self.width * pixels_per_meter) as f32,
             (self.height * pixels_per_meter) as f32,
             self.color,
@@ -154,11 +150,10 @@ impl CircleRenderer {
 }
 impl Component for CircleRenderer {
     fn on_update_with_scale(&mut self, owner: &mut Entity, _dt: Float, pixels_per_meter: Float) {
-        let trfm = owner.get_comp_mut::<Transform>();
-        if trfm.is_none() {
+        let Some(trfm) = owner.get_comp_mut::<Transform>() else {
             return;
-        }
-        let pos = trfm.unwrap().position;
+        };
+        let pos = trfm.position;
 
         draw_circle(
             (pos.x * pixels_per_meter) as f32,
