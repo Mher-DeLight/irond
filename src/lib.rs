@@ -50,12 +50,15 @@ macro_rules! mainloop {
             {
                 $body
             };
-
-            $ctx.tick($ctx.dt()).await;
+            // body is its own scope so that if something is borrowed by
+            // borrow_for_frame!, it's destroyed after so that the engine
+            // can take control of it to update it
 
             if !$ctx.is_alive() {
                 break;
             }
+
+            $ctx.tick($ctx.dt()).await;
         }
     };
 }
