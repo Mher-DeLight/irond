@@ -100,6 +100,7 @@ impl Component for RigidBody {
 
         let trfm = trfm.unwrap();
 
+        // semi-implicit Euler integration
         self.velocity += self.acceleration * dt;
         trfm.position += self.velocity * dt;
     }
