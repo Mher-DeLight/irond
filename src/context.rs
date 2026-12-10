@@ -1,4 +1,5 @@
 use crate::math::{DEF_PIXELS_PER_METER, Float};
+use crate::types::SceneId;
 use crate::{entity, math};
 use macroquad::window::{clear_background, next_frame};
 
@@ -7,10 +8,10 @@ pub struct Context {
     pub is_paused: bool,
     pub bg_color: macroquad::color::Color,
     scenes: Vec<entity::SceneRef>,
-    next_scene_id: u64,
-    pub active_scene_id: u64,
+    next_scene_id: SceneId,
+    pub active_scene_id: SceneId,
     pub pixels_per_meter: Float,
-    on_scene_change_func: Box<dyn Fn(u64, u64) -> ()>,
+    on_scene_change_func: Box<dyn Fn(SceneId, SceneId) -> ()>,
 }
 impl Context {
     pub fn new() -> Self {
@@ -50,7 +51,7 @@ impl Context {
         self.is_paused = false;
     }
 
-    pub fn set_active_scene_id(&mut self, new_id: u64) {
+    pub fn set_active_scene_id(&mut self, new_id: SceneId) {
         (self.on_scene_change_func)(self.active_scene_id, new_id);
         self.active_scene_id = new_id;
     }
@@ -108,7 +109,7 @@ impl Context {
     pub fn new_scene(&mut self) -> entity::SceneRef {
         use std::cell::RefCell;
         use std::rc::Rc;
-        let id = self.next_scene_id;
+        let id: SceneId = self.next_scene_id;
         let child: entity::SceneRef = Rc::new(RefCell::new(entity::Scene::new(id)));
 
         self.scenes.push(child.clone());
@@ -130,7 +131,7 @@ impl Context {
     pub fn dt(&self) -> Float {
         macroquad::time::get_frame_time() as Float
     }
-    pub fn on_scene_change<F: Fn(u64, u64) -> () + 'static>(&mut self, func: F) {
+    pub fn on_scene_change<F: Fn(SceneId, SceneId) -> () + 'static>(&mut self, func: F) {
         self.on_scene_change_func = Box::new(func);
     }
 }

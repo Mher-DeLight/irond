@@ -1,12 +1,13 @@
 use crate::comps::Component;
+use crate::types::{EntityId, SceneId};
 use crate::{DEF_PIXELS_PER_METER, Float};
 
 pub struct Entity {
-    pub id: u64,
+    pub id: EntityId,
     pub comps: Vec<Box<dyn Component>>,
 }
 impl Entity {
-    pub fn new(id: u64) -> Self {
+    pub fn new(id: EntityId) -> Self {
         Self {
             id: id,
             comps: Vec::new(),
@@ -73,12 +74,12 @@ impl Entity {
 }
 
 pub struct Scene {
-    pub id: u64,
+    pub id: SceneId,
     pub children: Vec<EntityRef>,
-    pub next_entity_id: u64,
+    pub next_entity_id: EntityId,
 }
 impl Scene {
-    pub fn new(id: u64) -> Self {
+    pub fn new(id: SceneId) -> Self {
         Self {
             id: id,
             children: Vec::new(),
@@ -87,7 +88,7 @@ impl Scene {
     }
 
     pub fn spawn_entity(&mut self) -> EntityRef {
-        let id = self.next_entity_id;
+        let id: EntityId = self.next_entity_id;
         let child: EntityRef = Rc::new(RefCell::new(Entity::new(id)));
 
         self.children.push(child.clone());

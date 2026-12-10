@@ -1,6 +1,6 @@
+pub use crate::types::Float;
 use std::ops::{Add, AddAssign, Div, DivAssign, Mul, MulAssign, Sub, SubAssign};
 
-pub type Float = f64;
 pub const DEF_PIXELS_PER_METER: Float = 64.0;
 
 #[derive(Debug, Copy, Clone, PartialEq, Default)]

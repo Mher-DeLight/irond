@@ -2,6 +2,7 @@ pub mod comps;
 mod context;
 mod entity;
 mod math;
+pub mod types;
 
 pub use context::Context;
 pub use entity::Entity;
@@ -10,8 +11,8 @@ pub use entity::Scene;
 pub use entity::SceneRef;
 pub use macroquad::main;
 pub use math::DEF_PIXELS_PER_METER;
-pub use math::Float;
 pub use math::Vec2;
+pub use types::Float;
 pub mod color {
     pub use macroquad::color::*;
 }
