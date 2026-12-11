@@ -44,6 +44,15 @@ macro_rules! borrow_for_frame {
 }
 
 #[macro_export]
+macro_rules! borrow_ready {
+    ($($arg:ident),* $(,)?) => {
+        $(
+            let mut $arg = $arg.borrow_mut();
+        )*
+    };
+}
+
+#[macro_export]
 macro_rules! mainloop {
     ($ctx:ident, $body:block) => {
         loop {
@@ -59,6 +68,15 @@ macro_rules! mainloop {
             }
 
             $ctx.tick($ctx.dt()).await;
+        }
+    };
+}
+
+#[macro_export]
+macro_rules! ready {
+    ($ctx:ident, $body:block) => {
+        {
+            $body
         }
     };
 }
