@@ -72,6 +72,11 @@ macro_rules! mainloop {
     };
 }
 
+// ready is just an empty scope
+// this is to make sure that, when borrow_ready! is called inside,
+// it doesn't borrow it during the mainloop, disallowing the scene from updating it
+// rather, it leaves ownership at the end of ready! so that the engine can take control of it to update it
+// this is a bit of a hack, but it works
 #[macro_export]
 macro_rules! ready {
     ($ctx:ident, $body:block) => {
