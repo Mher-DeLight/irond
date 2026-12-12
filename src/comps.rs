@@ -38,11 +38,33 @@ impl Metadata {
 }
 impl Component for Metadata {}
 
-#[derive(Debug, Clone, PartialEq, Default)]
+#[derive(Debug, Clone, PartialEq)]
 pub struct Transform {
     pub position: Vec2,
     pub scale: Vec2,
     pub rotation: Float,
+}
+impl Transform {
+    pub fn new() -> Self {
+        Self {
+            position: Vec2 { x: 0.0, y: 0.0 },
+            scale: Vec2 { x: 1.0, y: 1.0 },
+            rotation: 0.0,
+        }
+    }
+
+    pub fn with_position(mut self, pos: Vec2) -> Self {
+        self.position = pos;
+        self
+    }
+    pub fn with_scale(mut self, scale: Vec2) -> Self {
+        self.scale = scale;
+        self
+    }
+    pub fn with_rotation(mut self, rot: Float) -> Self {
+        self.rotation = rot;
+        self
+    }
 }
 impl Component for Transform {}
 

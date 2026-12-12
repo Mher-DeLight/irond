@@ -13,7 +13,7 @@ async fn main() {
         irond::borrow_ready!(obj, obj2);
 
         obj.attach_comp(comps::Metadata::new("obj1"))
-            .attach_comp(comps::Transform::default())
+            .attach_comp(comps::Transform::new().with_position(ctx.screen_center_m()))
             .attach_comp(comps::CircleRenderer::new(0.5, irond::color::RED))
             .attach_comp(
                 comps::RigidBody::new(1.0)
@@ -21,22 +21,14 @@ async fn main() {
                     .with_velocity(Vec2::LEFT * 5.0),
             );
 
-        obj.with_comp_mut(|comp: &mut comps::Transform| {
-            comp.position = ctx.screen_center_m();
-        });
-
         obj2.attach_comp(comps::Metadata::new("obj2"))
-            .attach_comp(comps::Transform::default())
+            .attach_comp(comps::Transform::new().with_position(ctx.screen_center_m()))
             .attach_comp(comps::CircleRenderer::new(1.0, irond::color::BLUE))
             .attach_comp(
                 comps::RigidBody::new(1.0)
                     .with_acceleration(Vec2::DOWN * 9.81)
                     .with_velocity(Vec2::RIGHT * 5.0),
             );
-
-        obj2.with_comp_mut(|comp: &mut comps::Transform| {
-            comp.position = ctx.screen_center_m();
-        });
     });
 
     irond::mainloop!(ctx, {
