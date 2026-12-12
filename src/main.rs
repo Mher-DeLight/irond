@@ -1,4 +1,4 @@
-use irond::{Vec2, borrow_for_frame, comps};
+use irond::{Vec2, comps};
 
 #[irond::main("irond simulation")]
 async fn main() {
@@ -6,36 +6,22 @@ async fn main() {
     let scn = ctx.new_scene();
     let obj = scn.borrow_mut().spawn_entity();
 
-    let scn2 = ctx.new_scene();
-    let obj2 = scn2.borrow_mut().spawn_entity();
-
     irond::ready!(ctx, {
-        irond::borrow_ready!(obj, obj2);
+        irond::borrow_ready!(obj);
 
         obj.attach_comp(comps::Metadata::new("obj1"))
             .attach_comp(comps::Transform::new().with_position(ctx.screen_center_m()))
             .attach_comp(comps::CircleRenderer::new(0.5, irond::color::RED))
-            .attach_comp(
-                comps::RigidBody::new(1.0)
-                    .with_acceleration(Vec2::DOWN * 9.81)
-                    .with_velocity(Vec2::LEFT * 5.0),
-            );
-
-        obj2.attach_comp(comps::Metadata::new("obj2"))
-            .attach_comp(comps::Transform::new().with_position(ctx.screen_center_m()))
-            .attach_comp(comps::CircleRenderer::new(1.0, irond::color::BLUE))
-            .attach_comp(
-                comps::RigidBody::new(1.0)
-                    .with_acceleration(Vec2::DOWN * 9.81)
-                    .with_velocity(Vec2::RIGHT * 5.0),
-            );
+            .attach_comp(comps::RigidBody::new(1.0).with_acceleration(Vec2::DOWN * 9.81));
     });
 
     irond::mainloop!(ctx, {
-        borrow_for_frame!(obj, obj2);
+        irond::borrow_for_frame!(obj);
 
         if irond::input::is_key_pressed(irond::input::KeyCode::Space) {
-            ctx.set_active_scene_id(1 - ctx.active_scene_id);
+            obj.with_comp_mut(|comp: &mut comps::RigidBody| {
+                comp.velocity.y = -5.0;
+            });
         }
     });
 }
