@@ -1,6 +1,7 @@
-use crate::comps::Component;
+use crate::comps::{Component, RectCollider, Transform};
 use crate::types::{EntityId, SceneId};
 use crate::{DEF_PIXELS_PER_METER, Float};
+use std::collections::HashMap;
 
 pub struct Entity {
     pub id: EntityId,
@@ -71,6 +72,18 @@ impl Entity {
             index += 1;
         }
     }
+
+    fn notify_collision_enter(&mut self, other: EntityId) {
+        let component_count = self.comps.len();
+        let mut index = 0;
+
+        for _ in 0..component_count {
+            let mut comp = self.comps.remove(index);
+            comp.on_collision_enter(self, other);
+            self.comps.insert(index.min(self.comps.len()), comp);
+            index += 1;
+        }
+    }
 }
 
 pub struct Scene {
@@ -103,6 +116,60 @@ impl Scene {
     pub(crate) fn tick_with_scale(&mut self, dt: Float, pixels_per_meter: Float) {
         for child in &self.children {
             child.borrow_mut().tick(dt, pixels_per_meter);
+        }
+
+        self.update_collisions();
+    }
+
+    fn update_collisions(&mut self) {
+        let colliders: Vec<(EntityId, (Float, Float, Float, Float))> = self
+            .children
+            .iter()
+            .filter_map(|child| {
+                let entity = child.borrow();
+                let collider = entity.get_comp::<RectCollider>()?;
+                let transform = entity.get_comp::<Transform>()?;
+                Some((
+                    entity.id,
+                    collider.bounds(transform.position, transform.scale),
+                ))
+            })
+            .collect();
+
+        let mut collisions: HashMap<EntityId, Vec<EntityId>> = colliders
+            .iter()
+            .map(|(entity_id, _)| (*entity_id, Vec::new()))
+            .collect();
+
+        for first in 0..colliders.len() {
+            for second in (first + 1)..colliders.len() {
+                let (first_id, first_bounds) = colliders[first];
+                let (second_id, second_bounds) = colliders[second];
+                if RectCollider::bounds_overlap(first_bounds, second_bounds) {
+                    collisions.get_mut(&first_id).unwrap().push(second_id);
+                    collisions.get_mut(&second_id).unwrap().push(first_id);
+                }
+            }
+        }
+
+        for child in &self.children {
+            let mut entity = child.borrow_mut();
+            let entity_id = entity.id;
+            let current_contacts = collisions.remove(&entity_id).unwrap_or_default();
+            let previous_contacts = entity
+                .get_comp::<RectCollider>()
+                .map(|collider| collider.colliding_with.clone())
+                .unwrap_or_default();
+
+            if let Some(collider) = entity.get_comp_mut::<RectCollider>() {
+                collider.colliding_with = current_contacts.clone();
+            }
+
+            for other in current_contacts {
+                if !previous_contacts.contains(&other) {
+                    entity.notify_collision_enter(other);
+                }
+            }
         }
     }
 }

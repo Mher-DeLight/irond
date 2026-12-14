@@ -1,6 +1,7 @@
 use crate::entity::Entity;
 use crate::math::Float;
 use crate::math::Vec2;
+use crate::types::EntityId;
 use macroquad::color::Color;
 use macroquad::shapes::draw_circle;
 use macroquad::shapes::draw_rectangle;
@@ -8,6 +9,7 @@ use macroquad::shapes::draw_rectangle;
 pub trait Component: std::any::Any + 'static {
     fn on_attach(&mut self, _owner: &mut Entity) {}
     fn on_update(&mut self, _owner: &mut Entity, _dt: Float) {}
+    fn on_collision_enter(&mut self, _owner: &mut Entity, _other: EntityId) {}
     fn on_update_with_scale(&mut self, owner: &mut Entity, dt: Float, _pixels_per_meter: Float) {
         self.on_update(owner, dt);
     }
@@ -67,6 +69,41 @@ impl Transform {
     }
 }
 impl Component for Transform {}
+
+#[derive(Debug, Clone, PartialEq, Default)]
+pub struct RectCollider {
+    pub width: Float,
+    pub height: Float,
+    pub colliding_with: Vec<EntityId>,
+}
+impl RectCollider {
+    pub fn new(width: Float, height: Float) -> Self {
+        Self {
+            width,
+            height,
+            colliding_with: Vec::new(),
+        }
+    }
+
+    pub(crate) fn bounds(&self, position: Vec2, scale: Vec2) -> (Float, Float, Float, Float) {
+        let width = self.width * scale.x.abs();
+        let height = self.height * scale.y.abs();
+        (
+            position.x,
+            position.y,
+            position.x + width,
+            position.y + height,
+        )
+    }
+
+    pub(crate) fn bounds_overlap(
+        first: (Float, Float, Float, Float),
+        second: (Float, Float, Float, Float),
+    ) -> bool {
+        first.0 < second.2 && first.2 > second.0 && first.1 < second.3 && first.3 > second.1
+    }
+}
+impl Component for RectCollider {}
 
 #[derive(Debug, Clone, PartialEq)]
 pub struct RigidBody {
@@ -183,5 +220,21 @@ impl Component for CircleRenderer {
             (self.radius * pixels_per_meter) as f32,
             self.color,
         );
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn rect_collider_detects_area_overlap_but_not_edge_contact() {
+        let collider = RectCollider::new(2.0, 3.0);
+        let first = collider.bounds(Vec2::new(1.0, 1.0), Vec2::ONE);
+        let overlapping = RectCollider::new(1.0, 1.0).bounds(Vec2::new(2.0, 2.0), Vec2::ONE);
+        let touching = RectCollider::new(1.0, 1.0).bounds(Vec2::new(3.0, 1.0), Vec2::ONE);
+
+        assert!(RectCollider::bounds_overlap(first, overlapping));
+        assert!(!RectCollider::bounds_overlap(first, touching));
     }
 }
